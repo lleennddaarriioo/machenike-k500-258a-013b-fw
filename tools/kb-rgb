@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+import fcntl
+import glob
+import os
+import sys
+import time
+
+VID, PID = 0x258A, 0x013B
+IOCTL_GET_42 = (3 << 30) | (42 << 16) | (ord("H") << 8) | 0x07
+IOCTL_SET_42 = (3 << 30) | (42 << 16) | (ord("H") << 8) | 0x06
+IOCTL_SET_127 = (3 << 30) | (127 << 16) | (ord("H") << 8) | 0x06
+
+MODES = {
+    "off": 0,
+    "steady": 1,
+    "breathing": 2,
+    "reactive": 3,
+    "stream": 4,
+    "sweep": 5,
+    "wave": 6,
+    "snake": 7,
+    "waterfall": 8,
+    "ripples": 9,
+    "rain": 10,
+    "windmill": 11,
+    "game": 12,
+}
+MODE_NAMES = {v: k for k, v in MODES.items()}
+
+
+def find_hidraw():
+    for d in sorted(glob.glob("/sys/bus/hid/devices/*258A:013B*")):
+        uev = open(os.path.join(d, "uevent")).read()
+        if "input1" not in uev:
+            continue
+        nodes = glob.glob(os.path.join(d, "hidraw", "hidraw*"))
+        if nodes:
+            return "/dev/" + os.path.basename(nodes[0])
+    raise SystemExit("Keyboard 258a:013b interface 1 not found.")
+
+
+def read_0a(fd):
+    buf = bytearray(42)
+    buf[0] = 0x0A
+    fcntl.ioctl(fd, IOCTL_GET_42, buf, True)
+    if buf[0] != 0x0A or buf[1] > 12 or buf[9] != 0x93 or buf[14] != 0x10 or any(buf[15:]):
+        raise RuntimeError(f"Unexpected 0x0A signature: {buf[:16].hex(' ')}")
+    return buf
+
+
+def set_lighting(mode, speed=None, brightness=None):
+    dev = find_hidraw()
+    fd = os.open(dev, os.O_RDWR)
+    try:
+        if mode == 12:
+            g = bytearray(127)
+            g[0], g[1] = 0x0B, 0x01
+            for slot in (11, 16, 17, 23, 91, 96, 97, 103):
+                g[slot] = 0x07
+            fcntl.ioctl(fd, IOCTL_SET_127, g, True)
+            time.sleep(0.03)
+
+        for attempt in range(5):
+            if attempt:
+                time.sleep(0.12 * attempt)
+            r = read_0a(fd)
+            r[1] = mode
+            if speed is not None:
+                r[3] = 6 - max(1, min(5, speed))
+            if brightness is not None:
+                r[4] = max(0, min(5, brightness))
+            try:
+                fcntl.ioctl(fd, IOCTL_SET_42, r, True)
+                time.sleep(0.03)
+                chk = read_0a(fd)
+                if chk[1] == r[1] and chk[3] == r[3] and chk[4] == r[4]:
+                    return chk
+            except OSError:
+                continue
+        raise SystemExit("Keyboard busy; retry in a moment.")
+    finally:
+        os.close(fd)
+
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0] in ("-h", "--help"):
+        print("Usage: kb-rgb status")
+        print("       kb-rgb <mode> [speed 1-5] [brightness 0-5]")
+        print("Modes:", ", ".join(MODES.keys()))
+        return
+    if args[0] == "status":
+        fd = os.open(find_hidraw(), os.O_RDWR)
+        try:
+            r = read_0a(fd)
+        finally:
+            os.close(fd)
+        print(f"mode={MODE_NAMES.get(r[1], r[1])} ({r[1]}) speed={6 - r[3]} brightness={r[4]}")
+        return
+    m = args[0].lower()
+    mode = int(m) if m.isdigit() else MODES.get(m)
+    if mode is None or mode not in MODE_NAMES:
+        raise SystemExit(f"Unknown mode '{args[0]}'. Valid: {', '.join(MODES.keys())}")
+    speed = int(args[1]) if len(args) > 1 else None
+    bright = int(args[2]) if len(args) > 2 else None
+    r = set_lighting(mode, speed, bright)
+    print(f"OK -> mode={MODE_NAMES[r[1]]} ({r[1]}) speed={6 - r[3]} brightness={r[4]}")
+
+
+if __name__ == "__main__":
+    main()
