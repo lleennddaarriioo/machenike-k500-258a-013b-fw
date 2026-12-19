@@ -1,6 +1,6 @@
 # Machenike 80% (`258a:013b`) Firmware Dump & Linux RGB CLI
 
-Full 32 KB flash dump (application firmware + ISP bootloader) and native Linux HID lighting CLI for the **Machenike 80% TKL** (`VID:PID 258a:013b`, `Sino Wealth USB Keyboard`, `bcdDevice 10.05`).
+Full 32 KB flash dump (application firmware + ISP bootloader), complete 15-subsystem reverse-engineering report ([FIRMWARE_ANALYSIS.md](FIRMWARE_ANALYSIS.md)), and native Linux HID lighting CLI for the **Machenike 80% TKL** (`VID:PID 258a:013b`, `Sino Wealth USB Keyboard`, `bcdDevice 10.05`).
 
 ## Hardware & MCU Identification
 

@@ -68,7 +68,8 @@ def set_lighting(mode, speed=None, brightness=None):
             if speed is not None:
                 r[3] = 6 - max(1, min(5, speed))
             if brightness is not None:
-                r[4] = max(0, min(5, brightness))
+                # Raw IRAM[0x14] is 0..4 (PWM mult 1..5); raw >=5 overflows 0x0573 period
+                r[4] = max(0, min(4, brightness - 1))
             try:
                 fcntl.ioctl(fd, IOCTL_SET_42, r, True)
                 time.sleep(0.03)
@@ -86,7 +87,7 @@ def main():
     args = sys.argv[1:]
     if not args or args[0] in ("-h", "--help"):
         print("Usage: kb-rgb status")
-        print("       kb-rgb <mode> [speed 1-5] [brightness 0-5]")
+        print("       kb-rgb <mode> [speed 1-5] [brightness 1-5]")
         print("Modes:", ", ".join(MODES.keys()))
         return
     if args[0] == "status":
@@ -95,7 +96,7 @@ def main():
             r = read_0a(fd)
         finally:
             os.close(fd)
-        print(f"mode={MODE_NAMES.get(r[1], r[1])} ({r[1]}) speed={6 - r[3]} brightness={r[4]}")
+        print(f"mode={MODE_NAMES.get(r[1], r[1])} ({r[1]}) speed={6 - r[3]} brightness={r[4] + 1}")
         return
     m = args[0].lower()
     mode = int(m) if m.isdigit() else MODES.get(m)
@@ -104,7 +105,7 @@ def main():
     speed = int(args[1]) if len(args) > 1 else None
     bright = int(args[2]) if len(args) > 2 else None
     r = set_lighting(mode, speed, bright)
-    print(f"OK -> mode={MODE_NAMES[r[1]]} ({r[1]}) speed={6 - r[3]} brightness={r[4]}")
+    print(f"OK -> mode={MODE_NAMES[r[1]]} ({r[1]}) speed={6 - r[3]} brightness={r[4] + 1}")
 
 
 if __name__ == "__main__":
