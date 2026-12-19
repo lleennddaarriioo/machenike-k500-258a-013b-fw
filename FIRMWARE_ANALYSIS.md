@@ -119,3 +119,16 @@ flowchart TD
 2. **Use `keyd` on Linux** for remaps/macros instead of flashing `0x09`/`0x0C`.
 3. **If keys stop typing but LEDs still work:** press **`Fn+F12`** (silent full-keyboard lock) or hold **`Fn+PgUp`** for ~2 seconds (factory reset).
 4. **If `Fn+Arrows` stop changing brightness:** press **`Fn+Ins`** once to clear the stuck `XDATA[0x0AED]` LED-off flag.
+
+---
+
+## 5. Custom Firmware & Surgical Patching Feasibility (`SH68F903A`)
+
+- **Flashing over USB:** `sinowisp write --platform sh68f903` can write the 28 KB application region (`0x0000–0x6FFF`), leaving the 4 KB ISP bootloader (`0x7000–0x7FFF`) untouched.
+- **No Existing `karstx/smk` Port:** `smk` currently targets `SH68F90A`, `SH68F881`, and `SH68F89` (not `SH68F903A`).
+- **One-Strike Brick Risk:** Because the stock bootloader's `P0.0/P0.1` hardware recovery (`sub_7425`, `0x74CD`) fails to initialize flash unlock keys before erasing `0x6E00`, any flashed image that crashes before USB init or omits the `0x05 0x75 -> 0x7B00 (A=0x5A, B=0xA5)` jump locks out USB recovery permanently (requires external ICP via Arduino Nano `sinodude` or SinoLink).
+- **High-Value Surgical Patch Targets (if an ICP programmer is on hand):**
+  - Skip Sector `0x34` flash erase in `0x53F7`/`0x3108` + remove the bit `0x50` gate at `0x3130` -> unlocks **~50 FPS RAM-only `0x0B` per-key streaming** with zero flash wear.
+  - Fix `sub_441D` (`0x441D`) debounce bypass when `0x24.2 == 1` -> eliminates switch chatter while holding keys.
+  - Clamp `0x0A` brightness at `0x3345` to `0..4` and clear `XDATA[0x0AED]` on `Fn+Arrows`.
+- **Full Raw Audit Data:** See [analysis/audit_results.json](analysis/audit_results.json), [analysis/00_overview.txt](analysis/00_overview.txt), [analysis/sfr_writes.txt](analysis/sfr_writes.txt), and [tools/disasm8051.py](tools/disasm8051.py).

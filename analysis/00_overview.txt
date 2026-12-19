@@ -1,0 +1,209 @@
+Binary: /home/lenda/machenike-k500-258a-013b-fw/firmware/full_32k.bin (32768 bytes)
+Decoded instructions: 11036 (code bytes ~17451)
+Unique CALL targets (functions): 119
+Unique DPTR data/table refs: 278
+
+=== INTERRUPT VECTORS (0x0000 - 0x007F) ===
+  0x0000: 02 41 cd    LJMP 0x41CD
+  0x0003: 02 49 2f    LJMP 0x492F
+  0x000B: 02 57 9b    LJMP 0x579B
+  0x0013: 02 57 a1    LJMP 0x57A1
+  0x001B: 02 57 a7    LJMP 0x57A7
+  0x0023: 08 7f 05    INC R0
+  0x002B: bc 02 7f    CJNE R4, #0x02, 0x00AD
+  0x0033: 87 75 bc    MOV 0x75, @R1
+  0x003B: 02 50 ab    LJMP 0x50AB
+  0x0043: 02 1b b7    LJMP 0x1BB7
+  0x004B: 56 f1 90    ANL A, @R0
+  0x0053: f0 04 e5    MOVX @DPTR, A
+  0x005B: 82 e5 f0    ANL C, ACC.5
+  0x0063: 10 5c 78    JBC 0x2B.4, 0x00DE
+  0x006B: 0a c4 ef    INC R2
+  0x0073: 08 a4 24    INC R0
+  0x007B: 34 6a f5    ADDC A, #0x6A
+
+=== BOOTLOADER VECTORS (0x7000 - 0x707F) ===
+  0x7000: c2 af 75    CLR IE.7
+  0x7003: 81 70 e4    AJMP 0x7470
+  0x700B: 7f 05 fe    MOV R7, #0x05
+  0x7013: 0c 12 74    INC R4
+  0x701B: 02 60 27    LJMP 0x6027
+  0x7023: 7e 01 12    MOV R6, #0x01
+  0x702B: 7f 05 7e    MOV R7, #0x05
+  0x7033: bc 02 7f    CJNE R4, #0x02, 0x70B5
+  0x703B: aa 75 bc    MOV R2, 0x75
+  0x7043: 7a 1a 02    MOV R2, #0x1A
+  0x704B: 03 02 71    RR A
+  0x7053: 04 60 03    INC A
+  0x705B: 70 e5 26    JNZ 0x7042
+  0x7063: 2e 70 02    ADD A, R6
+  0x706B: 80 0a 12    SJMP 0x7077
+  0x7073: 31 12 76    ACALL 0x7112
+  0x707B: 02 05 31    LJMP 0x0531
+
+=== TOP 60 FUNCTIONS BY CALL COUNT ===
+  sub_5387:  28 callers
+  sub_4F4F:  14 callers
+  sub_5066:  14 callers
+  sub_79AA:  10 callers
+  sub_105C:   8 callers
+  sub_1036:   6 callers
+  sub_51BF:   5 callers
+  sub_4F4B:   5 callers
+  sub_3210:   5 callers
+  sub_4535:   5 callers
+  sub_7669:   4 callers
+  sub_57B9:   4 callers
+  sub_108F:   4 callers
+  sub_4537:   4 callers
+  sub_79ED:   3 callers
+  sub_56E1:   3 callers
+  sub_5663:   3 callers
+  sub_1078:   3 callers
+  sub_4CC3:   3 callers
+  sub_79DE:   2 callers
+  sub_7A1A:   2 callers
+  sub_79F4:   2 callers
+  sub_3108:   2 callers
+  sub_751A:   2 callers
+  sub_7552:   2 callers
+  sub_575F:   2 callers
+  sub_3EA5:   2 callers
+  sub_193D:   2 callers
+  sub_2E7B:   2 callers
+  sub_1DFA:   2 callers
+  sub_48B5:   2 callers
+  sub_35C6:   2 callers
+  sub_4C0E:   2 callers
+  sub_556C:   2 callers
+  sub_000E:   2 callers
+  sub_4BB1:   2 callers
+  sub_7536:   2 callers
+  sub_755D:   2 callers
+  sub_7693:   2 callers
+  sub_551D:   2 callers
+  sub_573E:   2 callers
+  sub_5512:   2 callers
+  sub_55EB:   2 callers
+  sub_51F6:   2 callers
+  sub_781F:   2 callers
+  sub_5773:   2 callers
+  sub_56C0:   2 callers
+  sub_7944:   2 callers
+  sub_514B:   2 callers
+  sub_106C:   2 callers
+  sub_453B:   2 callers
+  sub_5689:   2 callers
+  sub_4D6C:   2 callers
+  sub_7425:   1 callers
+  sub_7829:   1 callers
+  sub_3DF6:   1 callers
+  sub_762E:   1 callers
+  sub_762B:   1 callers
+  sub_7661:   1 callers
+  sub_49A3:   1 callers
+
+=== ALL SFRs WRITTEN ===
+  SFR 0x80 (P0      ):  26 writes | sample: 0x7520 CLR P0.1
+  SFR 0x81 (SP      ):   3 writes | sample: 0x7002 MOV SP, #0x70
+  SFR 0x82 (DPL     ): 207 writes | sample: 0x707f MOV DPL, A
+  SFR 0x83 (DPH     ): 179 writes | sample: 0x0542 MOV DPH, A
+  SFR 0x86 (INSCON  ):   1 writes | sample: 0x5754 ANL INSCON, #0xF3
+  SFR 0x87 (PCON    ):   2 writes | sample: 0x56d2 MOV PCON, A
+  SFR 0x88 (TCON    ):   7 writes | sample: 0x2ea6 ANL TCON, #0xFC
+  SFR 0x89 (TMOD    ):   1 writes | sample: 0x57b6 MOV TMOD, A
+  SFR 0x8C (TH0     ):   4 writes | sample: 0x4bf5 MOV TH0, #0x05
+  SFR 0x8D (TH1     ):   1 writes | sample: 0x4c0a MOV TH1, #0x02
+  SFR 0x8E (CKCON   ):   1 writes | sample: 0x2f28 MOV CKCON, #0x55
+  SFR 0x8F (CLKCON  ):   3 writes | sample: 0x701e MOV CLKCON, #0x01
+  SFR 0x90 (P1      ):   4 writes | sample: 0x2e9d ANL P1, #0xC0
+  SFR 0x91 (EXF0    ):  13 writes | sample: 0x79f4 ORL EXF0, #0xC0
+  SFR 0x92 (DPS     ):  23 writes | sample: 0x79f8 MOV DPS, A
+  SFR 0x93 (0x93    ):  10 writes | sample: 0x79fa MOV 0x93, A
+  SFR 0x94 (0x94    ):   6 writes | sample: 0x79fc MOV 0x94, #0x57
+  SFR 0x95 (0x95    ):   3 writes | sample: 0x79ff MOV 0x95, #0x11
+  SFR 0x96 (0x96    ):   4 writes | sample: 0x7a02 MOV 0x96, A
+  SFR 0x97 (0x97    ):  18 writes | sample: 0x71c4 ORL 0x97, #0x04
+  SFR 0x98 (SCON    ):   4 writes | sample: 0x2e94 ANL SCON, #0xC0
+  SFR 0x99 (SBUF    ):   1 writes | sample: 0x3791 ORL SBUF, #0x04
+  SFR 0x9A (0x9A    ):   4 writes | sample: 0x3e69 ORL 0x9A, #0x01
+  SFR 0x9B (0x9B    ):  31 writes | sample: 0x710e ANL 0x9B, #0xF0
+  SFR 0x9C (0x9C    ):   1 writes | sample: 0x378e MOV 0x9C, #0x08
+  SFR 0x9D (0x9D    ):   3 writes | sample: 0x28ba MOV 0x9D, #0x03
+  SFR 0x9E (0x9E    ):   5 writes | sample: 0x2230 ANL 0x9E, #0xF0
+  SFR 0xA0 (P2      ):   4 writes | sample: 0x2e8b ANL P2, #0xC0
+  SFR 0xA1 (0xA1    ):   1 writes | sample: 0x57b0 MOV 0xA1, A
+  SFR 0xA2 (0xA2    ):   1 writes | sample: 0x57ae MOV 0xA2, A
+  SFR 0xA5 (0xA5    ):   1 writes | sample: 0x4bf8 MOV 0xA5, #0x02
+  SFR 0xA6 (0xA6    ):   1 writes | sample: 0x4bfe MOV 0xA6, #0x02
+  SFR 0xA7 (0xA7    ):   2 writes | sample: 0x7086 ORL 0xA7, #0x01
+  SFR 0xA8 (IE      ):  21 writes | sample: 0x7000 CLR IE.7
+  SFR 0xA9 (IEN1    ):   9 writes | sample: 0x7a04 ORL IEN1, #0x01
+  SFR 0xAB (0xAB    ):   1 writes | sample: 0x56dc MOV 0xAB, A
+  SFR 0xAC (0xAC    ):   1 writes | sample: 0x56de MOV 0xAC, A
+  SFR 0xAD (0xAD    ):   1 writes | sample: 0x56d6 MOV 0xAD, A
+  SFR 0xAE (0xAE    ):   1 writes | sample: 0x56d8 MOV 0xAE, A
+  SFR 0xAF (0xAF    ):   1 writes | sample: 0x56da MOV 0xAF, A
+  SFR 0xB0 (P3      ):   2 writes | sample: 0x2eac ANL P3, #0x7F
+  SFR 0xB1 (0xB1    ):  27 writes | sample: 0x7006 MOV 0xB1, A
+  SFR 0xB2 (0xB2    ):  11 writes | sample: 0x7008 MOV 0xB2, #0x80
+  SFR 0xB3 (0xB3    ):   1 writes | sample: 0x57b4 MOV 0xB3, A
+  SFR 0xB4 (0xB4    ):   1 writes | sample: 0x5658 MOV 0xB4, A
+  SFR 0xB5 (0xB5    ):   1 writes | sample: 0x565c MOV 0xB5, #0x02
+  SFR 0xB6 (0xB6    ):   6 writes | sample: 0x57a1 ANL 0xB6, #0xFD
+  SFR 0xB8 (IP      ):   1 writes | sample: 0x565a MOV IP, A
+  SFR 0xB9 (0xB9    ):   1 writes | sample: 0x565f MOV 0xB9, #0x03
+  SFR 0xBA (0xBA    ):   4 writes | sample: 0x2ec6 MOV 0xBA, #0xF3
+  SFR 0xBB (0xBB    ):   1 writes | sample: 0x4c04 MOV 0xBB, #0x02
+  SFR 0xBC (0xBC    ):  10 writes | sample: 0x7032 MOV 0xBC, #0x02
+  SFR 0xC0 (P4      ):  14 writes | sample: 0x1c4f ORL P4, #0x01
+  SFR 0xC1 (0xC1    ):   2 writes | sample: 0x1b88 MOV 0xC1, #0x76
+  SFR 0xC2 (0xC2    ):   2 writes | sample: 0x1b92 MOV 0xC2, #0x78
+  SFR 0xC3 (0xC3    ):   2 writes | sample: 0x1b7c MOV 0xC3, A
+  SFR 0xC4 (0xC4    ):   2 writes | sample: 0x1b86 MOV 0xC4, A
+  SFR 0xC5 (0xC5    ):   2 writes | sample: 0x1b90 MOV 0xC5, A
+  SFR 0xC8 (T2CON   ):   3 writes | sample: 0x4994 CLR T2CON.7
+  SFR 0xC9 (T2MOD   ):   1 writes | sample: 0x5603 MOV T2MOD, A
+  SFR 0xCA (RCAP2L  ):   1 writes | sample: 0x5605 MOV RCAP2L, #0x2F
+  SFR 0xCB (RCAP2H  ):   1 writes | sample: 0x5608 MOV RCAP2H, #0xF8
+  SFR 0xCC (TL2     ):   1 writes | sample: 0x560b MOV TL2, #0x2F
+  SFR 0xCD (TH2     ):   1 writes | sample: 0x560e MOV TH2, #0xF8
+  SFR 0xCE (0xCE    ):   2 writes | sample: 0x1b7e MOV 0xCE, #0x74
+  SFR 0xD0 (PSW     ):   2 writes | sample: 0x50b5 MOV PSW, #0x00
+  SFR 0xD1 (0xD1    ):   4 writes | sample: 0x2eb8 ANL 0xD1, #0xDF
+  SFR 0xD2 (0xD2    ):   1 writes | sample: 0x1b79 MOV 0xD2, #0x74
+  SFR 0xD3 (0xD3    ):   1 writes | sample: 0x1b83 MOV 0xD3, #0x76
+  SFR 0xD4 (0xD4    ):   1 writes | sample: 0x1b8d MOV 0xD4, #0x78
+  SFR 0xD5 (0xD5    ):   1 writes | sample: 0x1b77 MOV 0xD5, A
+  SFR 0xD6 (0xD6    ):   1 writes | sample: 0x1b81 MOV 0xD6, A
+  SFR 0xD7 (0xD7    ):   1 writes | sample: 0x1b8b MOV 0xD7, A
+  SFR 0xD8 (P5      ):   1 writes | sample: 0x56d4 MOV P5, A
+  SFR 0xD9 (0xD9    ):   1 writes | sample: 0x4bde MOV 0xD9, #0x4F
+  SFR 0xDA (0xDA    ):   4 writes | sample: 0x1c02 MOV 0xDA, A
+  SFR 0xDB (0xDB    ):   4 writes | sample: 0x1c04 MOV 0xDB, A
+  SFR 0xDC (0xDC    ):   4 writes | sample: 0x1c06 MOV 0xDC, A
+  SFR 0xDD (0xDD    ):   1 writes | sample: 0x1b74 MOV 0xDD, #0x73
+  SFR 0xDE (0xDE    ):   1 writes | sample: 0x1b71 MOV 0xDE, #0x05
+  SFR 0xE1 (0xE1    ):  21 writes | sample: 0x79f0 ANL 0xE1, #0xFC
+  SFR 0xE2 (0xE2    ):   7 writes | sample: 0x1cb6 ANL 0xE2, #0xC0
+  SFR 0xE3 (0xE3    ):   6 writes | sample: 0x1cbc ANL 0xE3, #0xC0
+  SFR 0xE4 (0xE4    ):   6 writes | sample: 0x1cc2 ANL 0xE4, #0xC0
+  SFR 0xE5 (0xE5    ):   1 writes | sample: 0x4bbd MOV 0xE5, #0x2F
+  SFR 0xE6 (0xE6    ):   9 writes | sample: 0x1cc8 ANL 0xE6, #0xF8
+  SFR 0xE7 (0xE7    ):  27 writes | sample: 0x1c3c ANL 0xE7, #0xFE
+  SFR 0xE8 (P6      ):   4 writes | sample: 0x579b MOV P6, #0x00
+  SFR 0xE9 (0xE9    ):  12 writes | sample: 0x79ed ANL 0xE9, #0xFC
+  SFR 0xEA (0xEA    ):   6 writes | sample: 0x1cb9 ORL 0xEA, #0x3F
+  SFR 0xEB (0xEB    ):   7 writes | sample: 0x1cbf ORL 0xEB, #0x3F
+  SFR 0xEC (0xEC    ):   7 writes | sample: 0x1cc5 ORL 0xEC, #0x3F
+  SFR 0xED (0xED    ):   2 writes | sample: 0x2ea9 ANL 0xED, #0x7F
+  SFR 0xEE (0xEE    ):   7 writes | sample: 0x1ccb ORL 0xEE, #0x07
+  SFR 0xEF (0xEF    ):  21 writes | sample: 0x1c3f ORL 0xEF, #0x01
+  SFR 0xF0 (B       ):  21 writes | sample: 0x78d1 MOV B, #0x03
+  SFR 0xF2 (0xF2    ):   5 writes | sample: 0x51d5 MOV 0xF2, #0xE6
+  SFR 0xF3 (0xF3    ):   5 writes | sample: 0x51d8 MOV 0xF3, #0x05
+  SFR 0xF4 (0xF4    ):   5 writes | sample: 0x51db MOV 0xF4, #0x0A
+  SFR 0xF5 (0xF5    ):   5 writes | sample: 0x51de MOV 0xF5, #0x09
+  SFR 0xF6 (0xF6    ):   5 writes | sample: 0x51e1 MOV 0xF6, #0x06
+  SFR 0xF7 (0xF7    ):   3 writes | sample: 0x51d3 MOV 0xF7, A
+  SFR 0xF8 (P7      ):   3 writes | sample: 0x4bf2 MOV P7, #0xA0
